@@ -218,5 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-data /application_train.csv
+data/*
+!data/.gitkeep
 .DS_Store
