@@ -1,0 +1,42 @@
+{
+  "params": {
+    "num_leaves": 8,
+    "min_child_samples": 197,
+    "colsample_bytree": 0.8332383256603666,
+    "subsample": 0.8716163535431136,
+    "reg_alpha": 0.017525827033197734,
+    "reg_lambda": 17.661075284234904,
+    "learning_rate": 0.02,
+    "subsample_freq": 1
+  },
+  "n_estimators": 3102,
+  "cv5_tuned": {
+    "model": "tuned (lr 0.02)",
+    "val AUC mean": 0.7671210557793352,
+    "val AUC std": 0.0018077728888764627,
+    "trees (mean best iter)": 2820.4,
+    "folds": [
+      0.7655,
+      0.7651,
+      0.7688,
+      0.7689,
+      0.7674
+    ]
+  },
+  "cv5_untuned": {
+    "model": "untuned (lr 0.02)",
+    "val AUC mean": 0.7657959474035252,
+    "val AUC std": 0.0025908269175002217,
+    "trees (mean best iter)": 1145.2,
+    "folds": [
+      0.7637,
+      0.7627,
+      0.7666,
+      0.7692,
+      0.7668
+    ]
+  },
+  "cv3_best": 0.7649643405453789,
+  "cv3_untuned": 0.758250173688959,
+  "n_trials": 25
+}
