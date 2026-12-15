@@ -1,0 +1,6 @@
+{
+  "drop_columns": [
+    "CODE_GENDER"
+  ],
+  "gender_cost_auc": 0.001174803864810614
+}

@@ -1,0 +1,271 @@
+{
+  "test_auc": 0.7717244276385582,
+  "test_auc_ci": [
+    0.7650659322564602,
+    0.7786561041592815
+  ],
+  "test_pr_auc": 0.2634942353622325,
+  "test_ks": 0.40434966659858956,
+  "table": {
+    "Final LightGBM (tuned)": {
+      "train ROC-AUC": 0.8022,
+      "CV ROC-AUC (train folds)": 0.7671,
+      "TEST ROC-AUC": 0.7717,
+      "TEST PR-AUC": 0.2635,
+      "TEST KS": 0.4043,
+      "TEST Brier": 0.0668,
+      "TEST log-loss": 0.2417
+    },
+    "LightGBM (default params)": {
+      "train ROC-AUC": 0.8243,
+      "CV ROC-AUC (train folds)": 0.7658,
+      "TEST ROC-AUC": 0.7686,
+      "TEST PR-AUC": 0.2579,
+      "TEST KS": 0.3999,
+      "TEST Brier": 0.0671,
+      "TEST log-loss": 0.2429
+    },
+    "Logistic regression (base)": {
+      "train ROC-AUC": 0.7512,
+      "CV ROC-AUC (train folds)": 0.7489,
+      "TEST ROC-AUC": 0.7507,
+      "TEST PR-AUC": 0.2392,
+      "TEST KS": 0.3714,
+      "TEST Brier": 0.0681,
+      "TEST log-loss": 0.248
+    }
+  },
+  "n_features": 187,
+  "top_features": {
+    "num__EXT_SOURCE_MEAN": 33.87,
+    "num__EXT_SOURCE_MIN": 8.38,
+    "num__ANNUITY_CREDIT_RATIO": 8.22,
+    "num__EXT_SOURCE_MAX": 5.26,
+    "num__EXT_SOURCE_3": 3.73,
+    "num__CREDIT_GOODS_RATIO": 3.57,
+    "num__DAYS_BIRTH": 3.11,
+    "num__DAYS_EMPLOYED": 2.74,
+    "num__LOG_AMT_ANNUITY": 2.16,
+    "num__LOG_AMT_GOODS_PRICE": 2.12
+  },
+  "gains": [
+    {
+      "% of clients (riskiest first)": 5,
+      "% of defaulters captured": 21.95,
+      "lift": 4.39
+    },
+    {
+      "% of clients (riskiest first)": 10,
+      "% of defaulters captured": 35.63,
+      "lift": 3.56
+    },
+    {
+      "% of clients (riskiest first)": 20,
+      "% of defaulters captured": 54.32,
+      "lift": 2.72
+    },
+    {
+      "% of clients (riskiest first)": 30,
+      "% of defaulters captured": 66.53,
+      "lift": 2.22
+    },
+    {
+      "% of clients (riskiest first)": 40,
+      "% of defaulters captured": 76.86,
+      "lift": 1.92
+    },
+    {
+      "% of clients (riskiest first)": 50,
+      "% of defaulters captured": 84.01,
+      "lift": 1.68
+    }
+  ],
+  "lift": {
+    "1": {
+      "clients": 6151,
+      "defaults": 60,
+      "default_rate": 0.975,
+      "lift": 0.121
+    },
+    "2": {
+      "clients": 6150,
+      "defaults": 105,
+      "default_rate": 1.707,
+      "lift": 0.211
+    },
+    "3": {
+      "clients": 6150,
+      "defaults": 163,
+      "default_rate": 2.65,
+      "lift": 0.328
+    },
+    "4": {
+      "clients": 6150,
+      "defaults": 210,
+      "default_rate": 3.415,
+      "lift": 0.423
+    },
+    "5": {
+      "clients": 6151,
+      "defaults": 256,
+      "default_rate": 4.162,
+      "lift": 0.516
+    },
+    "6": {
+      "clients": 6150,
+      "defaults": 355,
+      "default_rate": 5.772,
+      "lift": 0.715
+    },
+    "7": {
+      "clients": 6150,
+      "defaults": 513,
+      "default_rate": 8.341,
+      "lift": 1.033
+    },
+    "8": {
+      "clients": 6150,
+      "defaults": 605,
+      "default_rate": 9.837,
+      "lift": 1.219
+    },
+    "9": {
+      "clients": 6150,
+      "defaults": 928,
+      "default_rate": 15.089,
+      "lift": 1.869
+    },
+    "10": {
+      "clients": 6151,
+      "defaults": 1770,
+      "default_rate": 28.776,
+      "lift": 3.565
+    }
+  },
+  "policy_default_rate": {
+    "50%": {
+      "Final LightGBM": 2.58,
+      "Rule of thumb (EXT_SOURCE mean)": 3.72,
+      "Scorecard (logistic regression)": 2.96
+    },
+    "60%": {
+      "Final LightGBM": 3.11,
+      "Rule of thumb (EXT_SOURCE mean)": 4.02,
+      "Scorecard (logistic regression)": 3.51
+    },
+    "70%": {
+      "Final LightGBM": 3.86,
+      "Rule of thumb (EXT_SOURCE mean)": 4.63,
+      "Scorecard (logistic regression)": 4.19
+    },
+    "80%": {
+      "Final LightGBM": 4.61,
+      "Rule of thumb (EXT_SOURCE mean)": 5.37,
+      "Scorecard (logistic regression)": 4.92
+    },
+    "90%": {
+      "Final LightGBM": 5.77,
+      "Rule of thumb (EXT_SOURCE mean)": 6.42,
+      "Scorecard (logistic regression)": 5.97
+    }
+  },
+  "policy_rejected": {
+    "50%": {
+      "Final LightGBM": 84.0,
+      "Rule of thumb (EXT_SOURCE mean)": 77.0,
+      "Scorecard (logistic regression)": 81.7
+    },
+    "60%": {
+      "Final LightGBM": 76.9,
+      "Rule of thumb (EXT_SOURCE mean)": 70.1,
+      "Scorecard (logistic regression)": 73.9
+    },
+    "70%": {
+      "Final LightGBM": 66.5,
+      "Rule of thumb (EXT_SOURCE mean)": 59.8,
+      "Scorecard (logistic regression)": 63.7
+    },
+    "80%": {
+      "Final LightGBM": 54.3,
+      "Rule of thumb (EXT_SOURCE mean)": 46.8,
+      "Scorecard (logistic regression)": 51.3
+    },
+    "90%": {
+      "Final LightGBM": 35.6,
+      "Rule of thumb (EXT_SOURCE mean)": 28.5,
+      "Scorecard (logistic regression)": 33.4
+    }
+  },
+  "threshold_main": 0.16351983853655236,
+  "thresholds": {
+    "3": {
+      "threshold (from train OOF)": 0.2521,
+      "% rejected": 5.1282,
+      "recall (defaulters rejected %)": 22.3968,
+      "precision (rejected that default %)": 35.2568,
+      "default rate among approved %": 6.6034,
+      "cost / client (model)": 0.2211,
+      "cost / client (approve all)": 0.2422,
+      "cost / client (reject all)": 0.9193,
+      "saving vs best naive policy %": 8.6875
+    },
+    "5": {
+      "threshold (from train OOF)": 0.1635,
+      "% rejected": 12.2677,
+      "recall (defaulters rejected %)": 40.8459,
+      "precision (rejected that default %)": 26.8787,
+      "default rate among approved %": 5.4431,
+      "cost / client (model)": 0.3285,
+      "cost / client (approve all)": 0.4036,
+      "cost / client (reject all)": 0.9193,
+      "saving vs best naive policy %": 18.6224
+    },
+    "10": {
+      "threshold (from train OOF)": 0.0851,
+      "% rejected": 30.7465,
+      "recall (defaulters rejected %)": 67.4119,
+      "precision (rejected that default %)": 17.6996,
+      "default rate among approved %": 3.7987,
+      "cost / client (model)": 0.5161,
+      "cost / client (approve all)": 0.8073,
+      "cost / client (reject all)": 0.9193,
+      "saving vs best naive policy %": 36.0665
+    }
+  },
+  "confusion": {
+    "approved": {
+      "defaults": 2937,
+      "repays": 51021
+    },
+    "rejected": {
+      "defaults": 2028,
+      "repays": 5517
+    }
+  },
+  "gender": {
+    "F": {
+      "clients": 40561,
+      "default rate %": 6.99,
+      "AUC": 0.77,
+      "% rejected at the chosen threshold": 10.09,
+      "default rate among approved %": 4.99
+    },
+    "M": {
+      "clients": 20940,
+      "default rate %": 10.17,
+      "AUC": 0.77,
+      "% rejected at the chosen threshold": 16.49,
+      "default rate among approved %": 6.39
+    }
+  },
+  "paired_vs_lr": [
+    0.01816386743420271,
+    0.02095870398313593,
+    0.02385954011400495
+  ],
+  "paired_vs_default": [
+    0.0016531119029085052,
+    0.003152381342742816,
+    0.0047035237452824835
+  ]
+}
