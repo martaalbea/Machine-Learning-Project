@@ -1,6 +1,6 @@
 # Home Credit Default Risk: Machine Learning Project
 
-Machine Learning · CUNEF Universidad · Final Assignment 
+Machine Learning · CUNEF Universidad · Final Assignment
 
 ## Authors
 
@@ -17,7 +17,8 @@ Machine Learning · CUNEF Universidad · Final Assignment
 ```
 README.md
 requirements.txt
-data/                      empty in the submission (the Kaggle rules forbid redistributing the data)
+data/                      no data files in the submission
+  README.md                how to get the data
 notebooks/
   00_data-description_target.ipynb      data types, target, TRAIN/TEST SPLIT, distributions, category frequencies
   01_missing_and_erroneous.ipynb        missing values (chi-square tests), erroneous values, cleaning
@@ -44,7 +45,7 @@ Home Credit offers consumer loans to people with little or no credit history, a 
 
 ### 1.1 Why it matters
 
-**Financial exclusion is large.** According to the World Bank's Global Findex 2021, 1.4 billion adults (24 % of adults worldwide) still have no financial account ([World Bank](https://blogs.worldbank.org/en/allaboutfinance/expanding-benefits-financial-services)). Without an account there is no bank history that a standard credit score could use. This is the population Home Credit targets: its Kaggle competition describes its aim as broadening financial inclusion for people with insufficient or non-existent credit histories ([Kaggle](https://www.kaggle.com/c/home-credit-default-risk)).
+**Financial exclusion is large.** According to the World Bank's Global Findex 2021, 1.4 billion adults (24 % of adults worldwide) still have no financial account ([World Bank](https://blogs.worldbank.org/en/allaboutfinance/expanding-benefits-financial-services)). Without an account there is no bank history that a standard credit score could use. This is the population Home Credit targets: its Kaggle competition describes its aim as broadening financial inclusion for people with insufficient or non-existent credit histories ([Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk)).
 
 **A wrong decision is costly in both directions, and in our data the errors are unbalanced.** In `application_train.csv` (307,511 loans), 24,825 clients (**8.07 %**) had payment difficulties. Approving one of them causes a credit loss; rejecting one of the other 91.93 % means lost business and keeps a reliable client out of the financial system.
 
@@ -84,7 +85,7 @@ The final comparison on the untouched test set, with cross-validated and tuned m
 
 **Advantages:** large sample, many variables, a well-defined target, abundant documentation and realistic data quality problems (missing values, placeholder values, outliers).
 
-**Disadvantages:** data from 2018 and from a single lender; many anonymised variables; strong class imbalance (8.07 % of clients with payment difficulties); many missing values; sensitive variables such as gender; no application date (so no time-based validation); and competition terms that forbid redistributing the data, so the `data/` folder is empty in the submission.
+**Disadvantages:** data from 2018 and from a single lender; many anonymised variables; strong class imbalance (8.07 % of clients with payment difficulties); many missing values; sensitive variables such as gender; no application date (so no time-based validation); and competition terms that forbid redistributing the data, so the `data/` folder has no data files in the submission.
 
 ## 3. Problem formulation
 
@@ -127,7 +128,7 @@ The output we need is a **probability of default** (a score to rank the clients 
 Main results of notebooks 00 to 02 (each section ends with *Conclusions* and *Actions*):
 
 - **Target:** 8.07 % of the clients have payment difficulties, so accuracy is not valid and the split is stratified.
-- - **Data types:** the 122 columns are 65 decimal numbers, 41 integers and 16 texts, but the meaning of a column decides its treatment: there are 36 binary variables (32 stored as 0/1, mostly `FLAG_*`, and 4 stored as text), and the discrete variables are ordered levels or counts that are kept as numbers; many counts are decimals only because they contain missing values.
+- **Data types:** the 122 columns are 65 decimal numbers, 41 integers and 16 texts, but the meaning of a column decides its treatment: there are 36 binary variables (32 stored as 0/1, mostly `FLAG_*`, and 4 stored as text), and the discrete variables are ordered levels or counts that are kept as numbers; many counts are decimals only because they contain missing values.
 - **Categories:** men default more than women (10.1 % against 7.0 %), and the default rate falls as education rises (11.1 % lower secondary, 8.9 % secondary, 5.4 % higher education). Several categories have extreme rates but very few clients (`Unemployed`: 29 % with 17 clients), so their rates are not reliable; categories below 0.5 % are grouped as "Rare category" (e.g. `ORGANIZATION_TYPE` goes from 58 to 30 categories).
 - **Missing values and anomalies:** see section 5.
 - **Relation with the target:** the signal is weak and spread over many variables (section 1.1 and notebook 02); the three external scores are the strongest. 
@@ -271,6 +272,17 @@ The intervals come from 1,000 bootstrap resamples of the test clients. The final
 - The tuning gives a small but consistent improvement.
 - **Limitations:** the split is random because there is no application date, so a temporal validation was not possible; the cost ratio is an assumption; the model depends strongly on the external scores; only `application_train.csv` is used, and the other Home Credit tables would probably improve the result; the fairness analysis is a first check.
 
-## 8. Final conclusions and presentation
+## 8. Final conclusions
 
+- **Can we predict who will have payment problems?** Yes, reasonably well. The final model (tuned LightGBM) reaches a test ROC-AUC of **0.7717**, clearly above a classic logistic regression (0.7507) and above simple rules.
+- **What does it mean for the lender?** The model separates safe and risky applicants: the default rate goes from 0.98 % in the safest tenth of applicants to 28.78 % in the riskiest. Approving the same 80 % of applications, the default rate among approved clients falls from 8.07 % (choosing the 80 % at random) to 4.61 %.
+- **What mattered most?** Preparing the data well (cleaning impossible values, using missing information, creating new variables such as the external score average) mattered more than fine-tuning the model (the new variables add +0.0084 AUC in LightGBM, notebook 03, while the tuning adds only +0.0013 in cross-validation, notebook 05).
+- **What should be kept in mind?** The model depends strongly on external credit scores, gender is not used but rejection rates still differ between men and women, and the cost used to choose the cut-off is an assumption. The model should be tested in a pilot before real use.
+- **Limitations:** random split (no application dates), only `application_train.csv` is used and the fairness analysis is a first check.
+
+## 9. References
+
+- World Bank, *Global Findex 2021*: https://blogs.worldbank.org/en/allaboutfinance/expanding-benefits-financial-services
+- Kaggle, *Home Credit Default Risk* competition and data: https://www.kaggle.com/competitions/home-credit-default-risk
+- Hlongwane, R., Ramaboa, K. and Mongwe, W. (2024). *A novel framework for enhancing transparency in credit scoring: Leveraging Shapley values for interpretable credit scorecards*. PLOS ONE. https://doi.org/10.1371/journal.pone.0308718
 
