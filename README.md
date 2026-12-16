@@ -42,23 +42,6 @@ src/
 
 Home Credit offers consumer loans to people with little or no credit history, a segment that traditional banks often reject. The goal is to predict, **at application time**, whether a client will have repayment difficulties, so that the lender can approve more reliable applicants and reduce defaults.
 
-### 1.1 Why it matters (evidence)
-
-**Financial exclusion is large.** According to the World Bank's Global Findex 2021, 1.4 billion adults (24 % of adults worldwide) still have no financial account ([World Bank](https://blogs.worldbank.org/en/allaboutfinance/expanding-benefits-financial-services)). These people have no bank history that a standard credit score could use, and they are the market of Home Credit (see the [Kaggle competition description](https://www.kaggle.com/competitions/home-credit-default-risk)).
-
-**A wrong decision is costly in both directions, and in our data the errors are unbalanced.** In `application_train.csv` (307,511 loans), 24,825 clients (**8.07 %**) had payment difficulties. Approving one of them causes a credit loss; rejecting one of the other 91.93 % means lost business and keeps a reliable client out of the financial system.
-
-**The applicants are hard to score with history-based tools: the information is incomplete** (computed on the training set, notebooks 01 and 02):
-
-| Evidence | Value |
-|---|---|
-| Applicants without employment history (`DAYS_EMPLOYED` = placeholder; all pensioners/unemployed) | 17.9 % |
-| Applicants without the external score `EXT_SOURCE_1` / `EXT_SOURCE_3` | 56 % / 20 % |
-| Applicants with no housing information at all | 47 % |
-| Applicants with no credit bureau enquiry data | 13.5 % |
-
-**The signal is weak and spread over many variables.** The strongest linear correlation of any single variable with the target is |0.18| (`EXT_SOURCE_3`); the other two external scores are -0.16 and -0.155, and everything else is below 0.08. The effects are not always monotonic (for example the default rate by quintile of `CREDIT_GOODS_RATIO` goes 6.8 %, 4.8 %, 6.8 %, 9.5 %, 11.4 %, notebook 03). Missing values are themselves informative: clients without housing data default 9.25 % against 7.01 % (chi-square p < 0.001, notebook 01).
-
 ### 1.1 Why it matters
 
 **Financial exclusion is large.** According to the World Bank's Global Findex 2021, 1.4 billion adults (24 % of adults worldwide) still have no financial account ([World Bank](https://blogs.worldbank.org/en/allaboutfinance/expanding-benefits-financial-services)). Without an account there is no bank history that a standard credit score could use. This is the population Home Credit targets: its Kaggle competition describes its aim as broadening financial inclusion for people with insufficient or non-existent credit histories ([Kaggle](https://www.kaggle.com/competitions/home-credit-default-risk)).
